@@ -1,0 +1,18 @@
+services:
+  jellyfin:
+    image: lscr.io/linuxserver/jellyfin:latest
+    container_name: jellyfin
+    environment:
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      TZ: ${TZ:-Europe/London}
+    volumes:
+      - ${JELLYFIN_CONFIG_PATH:-/mnt/MainDrive/Config/Jellyfin}:/config
+      - ${MOVIES_PATH:-/mnt/MainDrive/Movies}:/data/movies:ro
+      - ${TV_PATH:-/mnt/MainDrive/TV}:/data/tv:ro
+    ports:
+      - "${JELLYFIN_HTTP_PORT:-8096}:8096"
+      - "${JELLYFIN_DISCOVERY_PORT:-7359}:7359/udp"
+    devices:
+      - /dev/dri:/dev/dri
+    restart: unless-stopped
